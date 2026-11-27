@@ -1,258 +1,180 @@
-/*  BUYING TICKET  */
+/*  BUYING TICKET (Material Design 3)  */
 
 .tkt-buyer{
-    /* background: #c7342a; */
-    background: #fff;
+    background: var(--md-sys-color-surface);
     min-height: 100vh;
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 9;
-    overflow-y:scroll;
+    z-index: 6;
+    overflow-y: auto;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
 }
 
-/* haeder */
-.tkt-buyer-header{ 
+/* M3 Top App Bar */
+.tkt-buyer-header{
     display: grid;
     grid-template-columns: 44px auto;
     align-items: center;
-    margin: 20px 0px 0px 0px;
-    padding: 10px 20px;
+    padding: 12px max(16px, calc((100% - 768px) / 2 + 16px));
+    min-height: 64px;
     position: sticky;
-    top: 0px;
-    background: var(--white);
+    top: 0;
+    background: var(--md-sys-color-surface);
+    z-index: 2;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.tkt-buyer .cancel-btn .btn-lines{ background: var(--black); }
-
+html.fullscreen .tkt-buyer-header{
+    padding-top: 40px;
+}
+.tkt-buyer .cancel-btn .btn-lines{
+    background: var(--md-sys-color-on-surface);
+}
 .tkt-buyer .heading{
-    color: var(--black-2);
-    font-size: 22px;
-    font-weight: 600;
     text-align: center;
     padding-right: 44px;
 }
 .tkt-buyer .heading .heading-text{
     font-size: 22px;
     font-weight: 600;
-    color: var(--black-2);
+    color: var(--md-sys-color-on-surface);
 }
 
-/*  <==>  body  <==>  */
+/* Form Body */
 .tkt-buyer-body{
-    padding: 20px;
+    padding: 12px 16px 24px 16px;
 }
 .tkt-buyer-form{
     width: 100%;
-    max-width: 700px;
+    max-width: 736px;
     user-select: text;
     margin: auto;
 }
 
-/* <==***==> Container element of the form inputs of bus no, route, stops and price <==***==> */
-.bus-no-detail.bus-stop-payment-detail {
-    display: none;
-}
-
-
+/* M3 Elevated Form Cards */
 .bus-stop-payment-detail{
-    background: var(--bg-white);
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
+    background: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-shape-large);
+    border: 1px solid rgba(196, 199, 197, 0.45);
+    box-shadow: var(--md-elevation-1);
     padding: 20px;
-    margin-bottom: 20px;
-    color: #1f1f1f;
+    margin-bottom: 16px;
+    color: var(--md-sys-color-on-surface);
 }
 
-/*  <=>  bus no  <=>  */
-.bus-no-detail .about-input{
-    text-align: center;
-    margin: 10px 0px 15px 0px;
-    font-size: 20px;
-}
-.bus-no{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-.bus-no-starting{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.bus-no-label{
-    color: #1f1f1f;
-    text-align: center;
-    cursor: pointer;
-    border: 1px solid #a0a0a0;
-    padding: 10px;
-    margin: 5px 10px;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    transition:all 0.1s ease-in-out;
-    -webkit-transition:all 0.1s ease-in-out;
-    -moz-transition:all 0.1s ease-in-out;
-    -ms-transition:all 0.1s ease-in-out;
-    -o-transition:all 0.1s ease-in-out;
-    user-select: none;
-}
-.bus-no-label.checked{
-    background: var(--red-pantone);
-    border: 1px solid var(--red-pantone);
-    color: var(--white);
-}
-.bus-no-label .input{
-    appearance: none;
-    display: none;
-}
-
-.bus-no-ending{
-    margin: 10px 0px;
-
-}
-.bus-no-ending .input::-webkit-outer-spin-button,
-.bus-no-ending .input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-}
-.bus-no-ending .input[type=number] {
-  -moz-appearance: textfield;
-}
-.bus-no-ending .input{
-    padding: 10px;
-    font-size: 18px;
-    color: #1f1f1f;
-    width: 170px;
-    text-align: center;
-    background: transparent;
-    border-radius: 8px;
-    -webkit-border-radius: 8px;
-    -moz-border-radius: 8px;
-    -ms-border-radius: 8px;
-    -o-border-radius: 8px;
-
-}
-
-
-/*  <=>  route no and stop details <=>  */
-.route-stop .about-info{
-    font-size: 18px;
-    margin-bottom: 3px;
-}
-
-.route-stop {
-    padding: 5px;
-    margin-bottom: 20px;
-}
-.route-stop .input{
-    padding: 10px 10px;
-    font-size: 18px;
-    width: 100%;
-    outline: none;
-}
-
-.stops{
-    margin-bottom: 0px;
-}
-.route-stop.stops .starting-input{
+/* Field Section Labels */
+.route-stop .about-info,
+.payment-detail .about-info{
     margin-bottom: 10px;
 }
+.about-info-text{
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--md-sys-color-on-surface-variant);
+}
 
+/* Visually hidden accessible radio inputs (focusable for validation) */
+.radio-lable .input{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
 
-/*  <=>  payment detail <=>  */
+/* Route & Stop Details (M3 Outlined Text Fields) */
+.route-stop{
+    margin-bottom: 18px;
+}
+.route-stop:last-child{
+    margin-bottom: 0;
+}
+.route-stop .input{
+    padding: 14px 16px;
+    font-size: 16px;
+    width: 100%;
+}
+.route-stop.stops .starting-input{
+    margin-bottom: 12px;
+}
+
+/* Payment Detail (M3 Segmented Controls for Quantity & Amount) */
+.payment-detail .tkt-quan{
+    margin-bottom: 20px;
+}
 .lable-wrapper{
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
+    width: 100%;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-shape-full);
+    overflow: hidden;
+    background: var(--md-sys-color-surface-container-lowest);
 }
 .radio-lable{
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 10px 6px;
+    border-right: 1px solid var(--md-sys-color-outline);
+    color: var(--md-sys-color-on-surface);
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    color: #1f1f1f;
-    text-align: center;
-    border: 1px solid #a0a0a0;
-    padding: 10px;
-    margin: 0px 5px 10px 5px;
-    width: 50px;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    transition:all 0.1s ease-in-out;
-    -webkit-transition:all 0.1s ease-in-out;
-    -moz-transition:all 0.1s ease-in-out;
-    -ms-transition:all 0.1s ease-in-out;
-    -o-transition:all 0.1s ease-in-out;
     user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
-.radio-lable .input{
-    appearance: none;
-    display: none;
+.radio-lable:last-child{
+    border-right: none;
+}
+.radio-lable:hover{
+    background: var(--md-sys-color-surface-container-low);
 }
 .radio-lable.checked{
-    background: var(--red-pantone);
-    border: 1px solid var(--red-pantone);
-    color: var(--white);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-weight: 600;
 }
-.tkt-color-label-R.checked{
-    background: #d63a3a;
-    border: 1px solid #d63a3a;
-}
-.tkt-color-label-G.checked{
-    background: #219653;
-    border: 1px solid #219653;
-}
-.tkt-color-label-O.checked{
-    background: #f28627;
-    border: 1px solid #f28627;
-}
-.tkt-color-label-B.checked{
-    background: #113ecb;
-    border: 1px solid #113ecb;
-}
-.tkt-color-label-E.checked{
-    background: #1bbabf;
-    border: 1px solid #1bbabf;
-}
-.radio-lable .input{
-    appearance: none;
-    display: none;
-}
-.payment-detail .about-info{
-    font-size: 18px;
-    margin: 0px 5px 3px 5px;
+.radio-lable.checked::before{
+    content: "✓";
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
 }
 
-
+/* M3 Filled Primary Pill Button */
 .submit-btn-wrapper{
-    text-align: center;
-    margin-bottom: 150px;
+    margin-top: 20px;
+    margin-bottom: 24px;
 }
 .submit-btn-wrapper .btn{
-    font-size: 22px;
-    padding: 10px 25px;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
+    width: 100%;
+    height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0 24px;
+    border-radius: var(--md-shape-full);
     border: none;
     outline: none;
-    background: var(--bg-white);
-    transition: all 0.2s ease-in-out;
-    -webkit-transition: all 0.2s ease-in-out;
-    -moz-transition: all 0.2s ease-in-out;
-    -ms-transition: all 0.2s ease-in-out;
-    -o-transition: all 0.2s ease-in-out;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-elevation-1);
+    cursor: pointer;
     user-select: none;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
-.submit-btn-wrapper .btn:hover{ background: #e4e4e4; }
-.submit-btn-wrapper .btn:active{ background: #c7c7c7; }
+.submit-btn-wrapper .btn:hover{
+    background: #0842a0;
+    box-shadow: var(--md-elevation-2);
+}
+.submit-btn-wrapper .btn:active{
+    transform: scale(0.99);
+}

@@ -3,7 +3,7 @@
 */
 .validated-section {
     text-align: center;
-    margin: 30px 20px;
+    margin: 22px 20px 10px 20px;
     padding: 10px 20px;
     background: #fff;
     border-radius: 10px;
@@ -24,13 +24,15 @@
     bottom: 0;
     left: 0;
     z-index: 9;
-    padding: 16px;
+    padding: 84px 16px 35px 16px;
     width: 100%;
-    overflow-y: scroll;
+    overflow-y: auto;
     backdrop-filter: blur(20px);
     flex-direction: column;
-    justify-content: center;
-    padding-top: 160px;
+    justify-content: flex-start;
+}
+html.fullscreen .tkt-lrg-container{
+    padding-top: 112px;
 }
 
 .tkt-lrg-container .tkt-lrg-container-header{
@@ -57,6 +59,7 @@ html.fullscreen .tkt-lrg-container .tkt-lrg-container-header{top: 60px;}
 .tkt-lrg-container .tkt-lrg-container-header .all-tkts-btn:hover{opacity: 1;}
 
 .tkt-lrg-container .tkt-lrg-wrapper{
+    margin-top: auto;
     background: var(--white);
     width: 100%;
     max-width: 738px;
@@ -178,4 +181,24 @@ html.fullscreen .tkt-lrg-container .tkt-lrg-container-header{top: 60px;}
     color: var(--white-2);
     margin-right: 5px;
     font-size: 20px;
+}
+
+.tkt-lrg-container .ondc-footer{
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+}
+.tkt-lrg-container .ondc-badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.tkt-lrg-container .ondc-badge .ondc-icon{
+    display: block;
+    height: 28px;
+    width: auto;
 }

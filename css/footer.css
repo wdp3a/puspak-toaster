@@ -1,48 +1,110 @@
 /*
-    FOOTER
+    FOOTER — Material Design 3 Navigation Bar
 */
 .ftr{
     position: fixed;
-    bottom: 0px;
-    left: 0px;
-    right: 0px;
+    bottom: 0;
+    left: 0;
+    right: 0;
     max-width: 768px;
     margin: auto;
-    z-index: 1;
-    padding: 20px;
+    z-index: 8;
 }
-html.fullscreen .ftr{
-    padding: 20px 20px 25px 20px;
-}
+
 .ftr .navigation{
-    background: #fafaffcc;
-    backdrop-filter: blur(10px);
-    display: flex;
+    background: rgba(238, 242, 248, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    justify-content: space-around;
-    border: 1px solid rgba(27, 32, 35, 0.1);
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
+    padding: 8px 4px calc(10px + env(safe-area-inset-bottom)) 4px;
+    border-top: 1px solid rgba(196, 199, 197, 0.55);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+@media screen and (min-width: 769px){
+    .ftr .navigation{
+        border-radius: 24px 24px 0 0;
+        border-left: 1px solid rgba(196, 199, 197, 0.45);
+        border-right: 1px solid rgba(196, 199, 197, 0.45);
+    }
+}
+html.fullscreen .ftr .navigation{
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
 }
 
 .ftr .navigation .item{
-    color: #4f4f4f;
-    font-size: 20px;
-    padding: 15px;
+    appearance: none;
+    background: transparent;
+    border: none;
+    font: inherit;
+    color: var(--md-sys-color-on-surface-variant);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 2px;
     cursor: pointer;
-}
-.ftr .navigation .item:nth-child(2){
-    color: #c7342a;
+    user-select: none;
+    min-width: 0;
+    outline: none;
 }
 
-/* Navigation SVG icons via CSS mask */
-.ftr .navigation .item .nav-icon {
-    display: inline-block;
+.ftr .navigation .item .nav-indicator{
+    width: 56px;
+    height: 32px;
+    border-radius: var(--md-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s cubic-bezier(0.2, 0, 0, 1), transform 0.15s ease;
+}
+
+.ftr .navigation .item:hover .nav-indicator{
+    background: rgba(31, 31, 31, 0.06);
+}
+.ftr .navigation .item:active .nav-indicator{
+    transform: scale(0.95);
+}
+
+.ftr .navigation .item.active .nav-indicator{
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+.ftr .navigation .item.active{
+    color: var(--md-sys-color-on-surface);
+}
+
+.ftr .navigation .item .nav-label{
+    font-size: clamp(10px, 2.7vw, 12px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    color: var(--md-sys-color-on-surface-variant);
+}
+.ftr .navigation .item.active .nav-label{
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Navigation Icons (inline SVG + CSS mask SVG) */
+.ftr .navigation .item .nav-icon{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 20px;
     height: 20px;
+}
+.ftr .navigation .item .nav-icon-svg .icon-svg{
+    width: 22px;
+    height: 22px;
+}
+.ftr .navigation .item:not(.nav-home) .nav-icon{
     background-color: currentColor;
     -webkit-mask-size: contain;
     mask-size: contain;
@@ -51,8 +113,30 @@ html.fullscreen .ftr{
     -webkit-mask-position: center;
     mask-position: center;
 }
-.icon-bus .nav-icon { -webkit-mask-image: url('../src/icons/bus.svg'); mask-image: url('../src/icons/bus.svg'); }
-.icon-ticket .nav-icon { -webkit-mask-image: url('../src/icons/ticket.svg'); mask-image: url('../src/icons/ticket.svg'); }
-.icon-charging .nav-icon { -webkit-mask-image: url('../src/icons/charging-station.svg'); mask-image: url('../src/icons/charging-station.svg'); }
-.icon-maximize .nav-icon { -webkit-mask-image: url('../src/icons/arrows-maximize.svg'); mask-image: url('../src/icons/arrows-maximize.svg'); }
-.icon-minimize .nav-icon { -webkit-mask-image: url('../src/icons/arrows-minimize.svg'); mask-image: url('../src/icons/arrows-minimize.svg'); }
+.ftr .navigation .item.active:not(.nav-home) .nav-icon{
+    color: var(--md-sys-color-on-secondary-container);
+}
+.ftr .navigation .item.active .nav-icon-svg{
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.icon-ticket .nav-icon{
+    -webkit-mask-image: url('../src/icons/ticket.svg');
+    mask-image: url('../src/icons/ticket.svg');
+}
+.icon-history .nav-icon{
+    -webkit-mask-image: url('../src/icons/clock-rotate-left.svg');
+    mask-image: url('../src/icons/clock-rotate-left.svg');
+}
+.icon-bus .nav-icon{
+    -webkit-mask-image: url('../src/icons/bus.svg');
+    mask-image: url('../src/icons/bus.svg');
+}
+.icon-maximize .nav-icon{
+    -webkit-mask-image: url('../src/icons/arrows-maximize.svg');
+    mask-image: url('../src/icons/arrows-maximize.svg');
+}
+.icon-minimize .nav-icon{
+    -webkit-mask-image: url('../src/icons/arrows-minimize.svg');
+    mask-image: url('../src/icons/arrows-minimize.svg');
+}

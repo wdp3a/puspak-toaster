@@ -1,110 +1,109 @@
+/* BUS STOPS (Material Design 3) */
+
 .bus-stops{
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 9;
+    z-index: 6;
     width: 100%;
-    overflow-y: scroll;
-    backdrop-filter: blur(10px);
-    background: var(--white);
-    padding-bottom: 60px;
+    overflow-y: auto;
+    background: var(--md-sys-color-surface);
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
 }
 
-/* header */
-.bus-stops .header {
+/* M3 Top App Bar */
+.bus-stops .header{
     display: grid;
     grid-template-columns: 44px auto;
     align-items: center;
-    margin: 20px 0px 10px 0px;
-    padding: 10px 20px;
+    padding: 12px max(16px, calc((100% - 768px) / 2 + 16px));
+    min-height: 64px;
     position: sticky;
-    top: 0px;
-    background: var(--white);
+    top: 0;
+    background: var(--md-sys-color-surface);
+    z-index: 2;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.bus-stops .header .heading {
-    color: var(--black-2);
+html.fullscreen .bus-stops .header{
+    padding-top: 40px;
+}
+.bus-stops .header .heading{
+    color: var(--md-sys-color-on-surface);
     font-size: 22px;
     font-weight: 600;
     text-align: center;
     padding-right: 44px;
 }
-.bus-stops .header .hide-btn .btn-lines{ background: var(--black); }
-
-/* stop saver */
-.stop-saver, .saved-stops{
-    margin: 20px;
-    padding: 20px;
-    background: var(--bg-white);
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    max-width: 768px;
+.bus-stops .header .hide-btn .btn-lines{
+    background: var(--md-sys-color-on-surface);
 }
-@media screen and (min-width:808px) { .stop-saver, .saved-stops{ margin: 20px auto; } }
+
+/* M3 Cards for Stop Saver & Saved Stops */
+.stop-saver,
+.saved-stops{
+    margin: 16px;
+    padding: 20px;
+    background: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-shape-large);
+    border: 1px solid rgba(196, 199, 197, 0.45);
+    box-shadow: var(--md-elevation-1);
+    max-width: 736px;
+}
+@media screen and (min-width: 768px){
+    .stop-saver,
+    .saved-stops{
+        margin: 16px auto;
+    }
+}
 
 .stop-saver .about{
-    font-size: 18px;
-    color: var(--black-2);
-    padding-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--md-sys-color-on-surface-variant);
+    padding-bottom: 16px;
 }
 
 .stop-saver-form{
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
+    gap: 12px;
 }
 .stop-saver-form .input{
-    font-size: 18px;
-    padding: 10px;
+    font-size: 16px;
+    padding: 14px 16px;
     width: 100%;
-    margin-bottom: 10px;
-    background: var(--white-2);
 }
 .save-btn{
     cursor: pointer;
-    background: var(--white-2);
-    color: var(--black-4);
-    border: 1px solid var(--grey-1);
-    font-size: 20px;
-    padding: 8px 15px;
-    border-radius: 10px;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
-    transition: color 0.1s ease-in-out, background 0.2s ease-in-out;
-    -webkit-transition: color 0.1s ease-in-out, background 0.2s ease-in-out;
-    -moz-transition: color 0.1s ease-in-out, background 0.2s ease-in-out;
-    -ms-transition: color 0.1s ease-in-out, background 0.2s ease-in-out;
-    -o-transition: color 0.1s ease-in-out, background 0.2s ease-in-out;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    height: 46px;
+    padding: 0 24px;
+    width: 100%;
+    border-radius: var(--md-shape-full);
+    box-shadow: var(--md-elevation-1);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 .save-btn:hover{
-    color: var(--black-1);
-    background: var(--grey-5);
+    background: #0842a0;
+    box-shadow: var(--md-elevation-2);
 }
 .save-btn:active{
-    color: var(--white-1);
-    background: var(--grey-4);
+    transform: scale(0.99);
 }
 
-
-/* saved stops */
+/* Saved Stops List */
 .saved-stops .heading{
     text-align: left;
-    font-size: 20px;
-    font-weight: 500;
-    padding-bottom: 20px;
-    color: var(--black-2);
+    font-size: 18px;
+    font-weight: 600;
+    padding-bottom: 14px;
+    color: var(--md-sys-color-on-surface);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -113,78 +112,91 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 44px;
-    width: 44px;
+    height: 40px;
+    width: 40px;
+    color: var(--md-sys-color-on-surface-variant);
     cursor: pointer;
-    transition: all 0.1s ease-in-out;
-    -webkit-transition: all 0.1s ease-in-out;
-    -moz-transition: all 0.1s ease-in-out;
-    -ms-transition: all 0.1s ease-in-out;
-    -o-transition: all 0.1s ease-in-out;
     border-radius: 50%;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.saved-stops .heading .refresh-btn:hover{
+    background: rgba(31, 31, 31, 0.08);
+    color: var(--md-sys-color-on-surface);
 }
 .saved-stops .heading .refresh-btn:active{
-    background: var(--grey-4);
+    background: rgba(31, 31, 31, 0.14);
 }
 
 .stop-delete-container{
     display: grid;
     grid-template-columns: 1fr auto;
-    justify-content: space-between;
     align-items: stretch;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
+    border-radius: var(--md-shape-medium);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
 }
-.stop-delete-container:last-child{ margin-bottom: 0px; }
+.stop-delete-container:hover{
+    box-shadow: var(--md-elevation-1);
+}
+.stop-delete-container:last-child{
+    margin-bottom: 0;
+}
+
 .starting-ending{
-    background: var(--white-2);
-    border: 1px solid var(--grey-3);
-    border-radius: 10px 0px 0px 10px;
-    -webkit-border-radius: 10px 0px 0px 10px;
-    -moz-border-radius: 10px 0px 0px 10px;
-    -ms-border-radius: 10px 0px 0px 10px;
-    -o-border-radius: 10px 0px 0px 10px;
-    padding: 10px;
+    padding: 14px 16px;
     cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.starting-ending:hover{
+    background: var(--md-sys-color-surface-container);
 }
 .stop-delete-container .starting-ending .starting-ending-stop{
     display: flex;
     align-items: center;
+    gap: 10px;
 }
-.stop-delete-container .starting-ending .starting-ending-stop:first-child{ padding-bottom: 5px; }
+.stop-delete-container .starting-ending .starting-ending-stop:first-child{
+    padding-bottom: 6px;
+}
 .stop-delete-container .starting-ending svg{
     width: 14px;
     height: 14px;
     min-width: 14px;
-    fill: var(--black-3);
+    fill: var(--md-sys-color-primary);
 }
 .stop-delete-container .starting-ending p{
-    font-size: 18px;
-    padding-left: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
 }
 
 .delete-stop{
-    border-top: 1px solid var(--grey-3);
-    border-right: 1px solid var(--grey-3);
-    border-bottom: 1px solid var(--grey-3);
-    border-radius:  0px 10px 10px 0px;
-    -webkit-border-radius:  0px 10px 10px 0px;
-    -moz-border-radius:  0px 10px 10px 0px;
-    -ms-border-radius:  0px 10px 10px 0px;
-    -o-border-radius:  0px 10px 10px 0px;
-    width: 60px;
+    width: 56px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 22px;
-    color: #f00;
+    font-size: 18px;
+    color: var(--md-sys-color-error);
+    background: transparent;
+    border-left: 1px solid var(--md-sys-color-outline-variant);
     cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.delete-stop:hover{
+    background: var(--md-sys-color-error-container);
+}
+.delete-stop:active{
+    background: #f2c8c5;
 }
 
-
+.no-saved-stop-text{
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 14px;
+    padding: 8px 0 4px 0;
+}
 .no-saved-stop-text.hide{
     display: none;
 }

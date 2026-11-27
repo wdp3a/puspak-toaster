@@ -7,7 +7,7 @@
     <link rel="manifest" href="./src/site.webmanifest">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#fff">
+    <meta name="theme-color" content="#f7f9fc">
     <meta name="mobile-web-app-capable" content="yes"/>
 
     <title>DTC Bus Ticket</title>
@@ -25,18 +25,15 @@
 </head>
 <body id="body">
 
-    <!-- TICKET TYPES (BUS, METRO and PASS) -->
-    <div class="tkt-type-container">
-        <div class="tkt-type-bus tkt-type">
-            <div class="bus-tkt"><p>Bus<br>Ticket</p></div>
+    <!-- M3 SEARCH BAR -->
+    <header class="home-top-bar">
+        <div class="m3-search-bar">
+            <span class="m3-search-icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </span>
+            <input type="search" class="m3-search-input" placeholder="Search routes, stops, or tickets..." aria-label="Search routes, stops, or tickets">
         </div>
-        <div class="tkt-type-pass tkt-type">
-            <div class="bus-pass"><p>Bus<br>Pass</p></div>
-        </div>
-        <div class="tkt-type-ticekt tkt-type">
-            <div class="metro-tkt"><p>Metro<br>Ticket</p></div>
-        </div>
-    </div>
+    </header>
 
 
 
@@ -107,6 +104,12 @@
         <div id="validated-section" class="validated-section">
             <p id="validated-section-text" class="text"></p>
         </div>
+
+        <div class="ondc-footer">
+            <div class="ondc-badge">
+                <img src="./src/icons/ondc.png" alt="ONDC Network" class="ondc-icon">
+            </div>
+        </div>
     </div>
     
 
@@ -125,23 +128,6 @@
         </div>
         <div class="tkt-buyer-body">
             <form class="tkt-buyer-form form" id="tkt-buyer-form">
-                <!-- <div class="bus-no-detail bus-stop-payment-detail">
-                    <div class="about-input">
-                        <p class="about-input-text">Enter Bus Number</p>
-                    </div>
-                    <div class="bus-no">
-                        <div class="bus-no-starting">
-                            <label class="bus-no-label" for="DL1PB"><input required class="input" id="DL1PB" type="radio" name="starting-no" value="DL1PB">DL1PB</label>
-                            <label class="bus-no-label" for="DL1PC"><input class="input" id="DL1PC" type="radio" name="starting-no" value="DL1PC">DL1PC</label>
-                            <label class="bus-no-label" for="DL1PD"><input class="input" id="DL1PD" type="radio" name="starting-no" value="DL1PD">DL1PD</label>
-                            <label class="bus-no-label" for="DL51GD"><input class="input" id="DL51GD" type="radio" name="starting-no" value="DL51GD">DL51GD</label>
-                            <label class="bus-no-label" for="DL51EV"><input class="input" id="DL51EV" type="radio" name="starting-no" value="DL51EV">DL51EV</label>
-                        </div>
-                        <div class="bus-no-ending">
-                            <input placeholder="Enter bus no." required class="input" id="bus-no-input" type="number">
-                        </div>
-                    </div>
-                </div> -->
                 <div class="route-and-stop-details bus-stop-payment-detail">
                     <div class="route-stop route-no">
                         <div class="about-info"><p class="about-info-text">Route info</p></div>
@@ -160,16 +146,6 @@
                             <label class="radio-lable tkt-quan-label" for="1"><input required class="input" id="1" type="radio" name="tkt-quan" value="1">1</label>
                             <label class="radio-lable tkt-quan-label" for="2"><input class="input" id="2" type="radio" name="tkt-quan" value="2">2</label>
                             <label class="radio-lable tkt-quan-label" for="3"><input class="input" id="3" type="radio" name="tkt-quan" value="3">3</label>
-                        </div>
-                    </div>
-                    <div class="bus-color">
-                        <div class="about-info"><p class="about-info-text">Bus</p></div>
-                        <div class="tkt-color-lable-wrapper lable-wrapper">
-                            <label class="radio-lable tkt-color-label tkt-color-label-R" for="R"><input required class="input" id="R" type="radio" name="tkt-color" value="R">R</label>
-                            <label class="radio-lable tkt-color-label tkt-color-label-G" for="G"><input class="input" id="G" type="radio" name="tkt-color" value="G">G</label>
-                            <label class="radio-lable tkt-color-label tkt-color-label-O" for="O"><input class="input" id="O" type="radio" name="tkt-color" value="O">O</label>
-                            <label class="radio-lable tkt-color-label tkt-color-label-B" for="B"><input class="input" id="B" type="radio" name="tkt-color" value="B">B</label>
-                            <label class="radio-lable tkt-color-label tkt-color-label-E" for="E"><input class="input" id="E" type="radio" name="tkt-color" value="E">E</label>
                         </div>
                     </div>
                     <div class="amount">
@@ -224,12 +200,39 @@
 
     <!-- FOOTER -->
     <footer id="ftr" class="ftr">
-        <nav class="navigation">
-            <div class="item icon-bus"><span class="nav-icon"></span></div>
-            <div class="item icon-ticket"><span class="nav-icon"></span></div>
-            <div class="item icon-charging"><span class="nav-icon"></span></div>
-            <div class="item icon-maximize"><span class="nav-icon"></span></div>
-            <div class="item icon-minimize"><span class="nav-icon"></span></div>
+        <nav class="navigation" aria-label="Main navigation">
+            <button type="button" class="item nav-home active" data-nav="home" aria-current="page">
+                <span class="nav-indicator">
+                    <span class="nav-icon nav-icon-svg" aria-hidden="true">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    </span>
+                </span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button type="button" class="item nav-buy icon-ticket" data-nav="buy">
+                <span class="nav-indicator">
+                    <span class="nav-icon" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Buy Ticket</span>
+            </button>
+            <button type="button" class="item nav-all-tickets icon-history" data-nav="all-tickets">
+                <span class="nav-indicator">
+                    <span class="nav-icon" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">All Tickets</span>
+            </button>
+            <button type="button" class="item nav-bus-stops icon-bus" data-nav="bus-stops">
+                <span class="nav-indicator">
+                    <span class="nav-icon" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Bus Stops</span>
+            </button>
+            <button type="button" class="item nav-fullscreen icon-maximize" aria-label="Enter fullscreen" aria-pressed="false">
+                <span class="nav-indicator">
+                    <span class="nav-icon" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Fullscreen</span>
+            </button>
         </nav>
     </footer>
 

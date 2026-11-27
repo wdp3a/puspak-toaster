@@ -22,7 +22,7 @@ function displayPurchasedTicket() {
             if (invalidContainerELe) {
                 invalidContainerELe.style.display = "none";
             }
-        };
+        }
 
         /*
          * to see the purchased ticket in large form 
@@ -31,7 +31,6 @@ function displayPurchasedTicket() {
             noTicketAvailable.style.display = "none";
             tktdisplayManager(0);
         });
-
     }
 }
 
@@ -40,29 +39,42 @@ displayPurchasedTicket();
 // CLOSING THE LARGE TKT
 let ticketDisplayCloseBtn = document.querySelector(".tkt-lrg-container .tkt-lrg-container-header .btn-wrapper");
 ticketDisplayCloseBtn.addEventListener("click", function () {
-	tktLrgContainer.classList.remove("active");
-	metaThemeColor.setAttribute("content", "#fff");
-	HTMLbody.classList.remove("overflow-none");
+    tktLrgContainer.classList.remove("active");
+    metaThemeColor.setAttribute("content", "#f7f9fc");
+    if (!viewAllTktContEle.classList.contains("active")) {
+        HTMLbody.classList.remove("overflow-none");
+    }
 });
 // all tkt display btn inside the large tkt container
 let allTicketBtn = document.querySelector(".tkt-lrg-container .tkt-lrg-container-header .all-tkts-btn");
-allTicketBtn.addEventListener("click", function(){
-	tktLrgContainer.classList.remove("active");
-	metaThemeColor.setAttribute("content", "#fff");
-	ShowingAllPurchasedTickets()
+allTicketBtn.addEventListener("click", function () {
+    tktLrgContainer.classList.remove("active");
+    metaThemeColor.setAttribute("content", "#f7f9fc");
+    if (typeof navigateTo === "function") {
+        navigateTo("all-tickets");
+    } else {
+        ShowingAllPurchasedTickets();
+    }
 });
-
 
 
 // SHOWING ALL PURCHASED TICKETS
 let viewAllBtnEle = document.querySelector(".purchased-bus-tkt .view-all");
 let viewAllCnclBtnEle = document.querySelector(".all-purchased-tkt-header .hide-btn .btn-wrapper");
 
-viewAllBtnEle.addEventListener("click", function (e) {
-    ShowingAllPurchasedTickets()
+viewAllBtnEle.addEventListener("click", function () {
+    if (typeof navigateTo === "function") {
+        navigateTo("all-tickets");
+    } else {
+        ShowingAllPurchasedTickets();
+    }
 });
 
-viewAllCnclBtnEle.addEventListener("click", function (e) {
-    viewAllTktContEle.classList.remove("active");
-    HTMLbody.classList.remove("overflow-none");
+viewAllCnclBtnEle.addEventListener("click", function () {
+    if (typeof navigateTo === "function") {
+        navigateTo("home");
+    } else {
+        viewAllTktContEle.classList.remove("active");
+        HTMLbody.classList.remove("overflow-none");
+    }
 });
